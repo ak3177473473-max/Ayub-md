@@ -1,30 +1,48 @@
-// Vercel serverless function: forwards the pairing request to the bot server (kept secret from the browser).
-// Needs two environment variables in Vercel:  BOT_API_URL (e.g. http://123.45.67.89:3000)  and  BOT_API_KEY (from the bot's data/web-api-key.txt)
-module.exports = async (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ ok: false, error: 'Method not allowed' }); }
-  const base = process.env.BOT_API_URL, key = process.env.BOT_API_KEY;
-  if (!base || !key) return res.status(500).json({ ok: false, error: 'The pairing server is not configured yet.' });
+const BOT = (process.env.BOT_SERVER_URL || 'http://51.83.6.7:20028').replace(/\/+$/, '');
 
-  let body = req.body;
-  if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
-  const number = String((body && body.number) || '').replace(/\D/g, '');
-  if (number.length < 10 || number.length > 15) return res.status(400).json({ ok: false, error: 'Enter your WhatsApp number with country code, for example 923001234567.' });
-
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || (req.socket && req.socket.remoteAddress) || '';
+async function callBot(path, options = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), options.timeout || 50000);
   try {
-    const r = await fetch(new URL('/api/pair', base), {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'x-client-ip': ip },
-      body: JSON.stringify({ number }),
-      signal: AbortSignal.timeout(50000)
-    });
-    const d = await r.json().catch(() => null);
-    if (!d) return res.status(502).json({ ok: false, error: 'The pairing server sent an unexpected answer.' });
-    const out = { ok: !!d.ok, status: d.status, code: d.code, expiresIn: d.expiresIn, error: d.error, retryAfter: d.retryAfter, number };
-    return res.status(r.status >= 200 && r.status < 600 ? r.status : 502).json(out);
+    const res = await fetch(BOT + path, { ...options, signal: ctrl.signal });
+    let data = {};
+    try { data = await res.json(); } catch {}
+    return { status: res.status, data };
+  } finally { clearTimeout(timer); }
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('cache-control', 'no-store');
+  const action = String(req.query.action || '');
+  const clientIp = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+
+  try {
+    if (action === 'health' && req.method === 'GET') {
+      const r = await callBot('/api/health', { timeout: 8000 });
+      return res.status(200).json({ ok: r.status === 200 && r.data.ok === true });
+    }
+    if (action === 'status' && req.method === 'GET') {
+      const number = String(req.query.number || '').replace(/\D/g, '').slice(0, 15);
+      if (number.length < 10) return res.status(400).json({ ok: false, error: 'Number theek nahi hai' });
+      const r = await callBot('/api/webstatus?number=' + encodeURIComponent(number), { timeout: 10000 });
+      return res.status(r.status).json(r.data);
+    }
+    if (action === 'pair' && req.method === 'POST') {
+      let body = req.body;
+      if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
+      const number = String((body && body.number) || '').replace(/\D/g, '').slice(0, 15);
+      if (number.length < 10 || number.length > 15) {
+        return res.status(400).json({ ok: false, error: 'Sahi WhatsApp number dalo country code ke saath, maslan 923001234567' });
+      }
+      const r = await callBot('/api/webpair', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-client-ip': clientIp },
+        body: JSON.stringify({ number })
+      });
+      return res.status(r.status).json(r.data);
+    }
+    return res.status(404).json({ ok: false, error: 'Not found' });
   } catch (e) {
-    return res.status(504).json({ ok: false, error: 'The pairing server is not reachable right now. Please try again later.' });
+    return res.status(502).json({ ok: false, error: 'Bot server abhi jawab nahi de raha. Thori dair baad dobara try karo.' });
   }
 };
