@@ -1,23 +1,35 @@
-# AYUB BOT – pairing website (Vercel)
+# AYUB-MD Pairing Website (Vercel)
 
-`index.html` is the page. `api/pair.js` and `api/status.js` are tiny Vercel functions that talk to your bot.
-The page cannot call the bot directly: Vercel is HTTPS, a bot server on a plain IP:port is not (browsers block that).
+Ye AYUB-MD ki pairing website hai. Number dalo, pairing code lo, WhatsApp ke
+Linked devices mein dal do — bot pair ho jayega.
 
-## 1. Bot side (already in the new AYUB-MD.zip)
-1. Upload the new bot, restart it. The console shows: `web pairing API listening on port 3000`.
-2. Open the file `data/web-api-key.txt` in your hosting file manager and copy the key. (Or set `web.apiKey` in `config.js`.)
-3. Your hosting must expose that port to the internet (on Optiklink: use the server's allocated port).
-   Your API address will look like `http://SERVER_IP:PORT`. Test: open `http://SERVER_IP:PORT/api/health` -> `{"ok":true}`.
+## Vercel par deploy kaise karein
 
-## 2. Vercel side
-1. Put these files in a GitHub repo (or use `vercel` CLI from this folder).
-2. Vercel -> Add New Project -> import it. Framework preset: **Other**. Root directory: this folder.
-3. Settings -> Environment Variables:
-   - `BOT_API_URL` = `http://SERVER_IP:PORT`  (no slash at the end)
-   - `BOT_API_KEY` = the key from `data/web-api-key.txt`
-4. Deploy. Open your `*.vercel.app` link, enter a number, get the code.
+1. [vercel.com](https://vercel.com) par jao aur login karo.
+2. **Add New › Project** dabao.
+3. Is folder ko GitHub par upload karke import karo, ya Vercel CLI se:
+   `npx vercel` is folder mein chalao aur sawalon ke jawab do.
+4. Deploy ho jane par Vercel ek link dega, maslan
+   `https://ayub-md-pairing.vercel.app` — wahi tumhari pairing website hai.
 
-## Notes
-- The bot limits requests: 6 codes per number per hour, 12 per visitor per hour.
-- Anyone can ask for a code for any number, but only the owner of that WhatsApp account can finish linking it (they must type the code on their own phone).
-- Never put `BOT_API_KEY` inside `index.html`.
+Koi setting badalna zaroori nahi. Website khud bot server se code mangti hai
+(`api/pair.js` proxy ke zariye, kyunki Vercel ki https website seedha http
+server se baat nahi kar sakti).
+
+## Bot server badalna ho to
+
+Vercel project ki **Settings › Environment Variables** mein ye dalo:
+
+- `BOT_SERVER_URL` = `http://51.83.6.7:20028`
+
+Server ka IP ya port badle to bas ye value badal kar dobara deploy kar do.
+Bot server par AYUB-MD chal raha hona chahiye aur us ka port bahir se khula
+hona chahiye, warna website "Offline" dikhayegi.
+
+## Files
+
+- `index.html` — pairing page (AYUB TECH dark blue/cyan style)
+- `api/pair.js` — Vercel serverless proxy jo bot server se code/status lata hai
+- `vercel.json` — function ko 60 second tak chalne ki ijazat
+
+powered by AYUB KHAN
