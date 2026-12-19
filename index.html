@@ -2,117 +2,434 @@
 <html lang="ur">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AYUB-MD Pairing | WhatsApp Pairing Code</title>
-<meta name="description" content="AYUB-MD WhatsApp bot pairing tool. Server chuno, number dalo aur pairing code lo. QR code ki zaroorat nahi.">
+<meta name="description" content="AYUB-MD WhatsApp bot pairing tool by AYUB TECH. Number dalo aur pairing code lo.">
+<meta name="theme-color" content="#ece7e1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080b12;--card:rgba(255,255,255,.045);--line:rgba(0,217,255,.18);--txt:#eaf4ff;--mut:#8fb3cc;--blue:#0066ff;--cyan:#00d9ff;--ok:#22c55e;--err:#ff5470;--glow:rgba(0,150,255,.45)}
+:root{
+  --bg:#ece7e1; --ink:#26242b; --muted:#625f6b;
+  --blue:#4f56d9; --a0:#9ea4ff; --a1:#6c73f2; --a2:#3a41c4; --a3:#2a2e95; --amber:#e9b53a; --green:#2f9c78; --red:#d6403f;
+  --glass:rgba(255,255,255,.46); --glass-brd:rgba(255,255,255,.8);
+  --shadow:0 18px 40px -18px rgba(60,40,80,.35), 0 2px 6px rgba(60,40,80,.08);
+  --r-lg:30px; --r-md:22px; --r-pill:999px;
+}
+body.dark{
+  --bg:#17161c; --ink:#f1eef6; --muted:#a9a5b6;
+  --glass:rgba(40,38,50,.55); --glass-brd:rgba(255,255,255,.14);
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7), 0 2px 6px rgba(0,0,0,.3);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:radial-gradient(900px 500px at 15% -10%,rgba(0,102,255,.28),transparent 60%),radial-gradient(800px 500px at 90% 110%,rgba(0,217,255,.16),transparent 60%),var(--bg);color:var(--txt);min-height:100vh}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,44px)}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px}
-.logo .mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:20px;box-shadow:0 0 24px var(--glow)}
-.logo small{display:block;color:var(--mut);font-weight:600;letter-spacing:2px;font-size:10px}
-.pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--mut);background:var(--card)}
-.pill b{color:var(--cyan)}
-main{max-width:1120px;margin:0 auto;padding:clamp(10px,3vw,34px) clamp(16px,4vw,44px) 50px;display:grid;grid-template-columns:1fr;gap:34px}
-@media(min-width:900px){main{grid-template-columns:1.05fr .95fr;align-items:start}}
-h1{font-size:clamp(30px,5.4vw,52px);line-height:1.12;font-weight:850}
-h1 .grad{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--mut);margin:16px 0 26px;font-size:16.5px;line-height:1.65;max-width:52ch}
-.steps{display:grid;gap:14px}
-.step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;backdrop-filter:blur(8px)}
-.step .n{flex:0 0 34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:800;color:#fff}
-.step h3{font-size:15.5px;margin-bottom:3px}
-.step p{color:var(--mut);font-size:13.5px;line-height:1.55}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.panel h2{font-size:19px;margin-bottom:4px}
-.panel .sub{color:var(--mut);font-size:13.5px;margin-bottom:18px}
-label{display:block;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}
-.servers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.server{border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;background:rgba(255,255,255,.02);transition:.2s;text-align:left;color:var(--txt);font:inherit}
-.server.sel{border-color:var(--cyan);box-shadow:0 0 18px var(--glow)}
-.server .nm{font-weight:750;font-size:14.5px}
-.server .st{font-size:12px;color:var(--mut);margin-top:3px;display:flex;align-items:center;gap:6px}
-.dot{width:8px;height:8px;border-radius:50%;background:#64748b}
-.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
-input{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:15px 16px;color:var(--txt);font-size:17px;letter-spacing:1px;outline:none}
-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,217,255,.15)}
-button.go{width:100%;margin-top:18px;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--blue),var(--cyan));cursor:pointer;box-shadow:0 10px 30px var(--glow);transition:.2s}
-button.go:disabled{opacity:.55;cursor:wait}
-.codebox{margin-top:18px;border:1.5px dashed var(--line);border-radius:16px;padding:20px 14px;text-align:center;transition:.2s}
-.codebox.active{border-style:solid;border-color:var(--cyan);cursor:pointer;animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(0,217,255,0)}50%{box-shadow:0 0 30px var(--glow)}}
-.codebox .empty{color:var(--mut);font-size:14px}
-.codebox .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:clamp(26px,6vw,38px);letter-spacing:4px}
-.codebox .hint{font-size:12.5px;font-weight:650;color:var(--cyan);margin-top:6px}
-.codebox.copied{border-color:var(--ok)}
-.msg{display:none;margin-top:14px;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55}
-.msg.err{display:block;background:rgba(255,84,112,.12);border:1px solid rgba(255,84,112,.4);color:#ffb3c1}
-.msg.ok{display:block;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);color:#a7f3c5}
-.timer{color:var(--mut);font-size:12.5px;margin-top:8px}
-footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 16px 34px}
-footer b{color:var(--cyan)}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55;
+  transition:background .4s,color .4s;
+  min-height:100vh; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(520px 420px at 12% 18%, rgba(233,181,58,.38), transparent 70%),
+    radial-gradient(520px 460px at 62% 28%, rgba(214,64,63,.26), transparent 70%),
+    radial-gradient(560px 480px at 88% 78%, rgba(47,156,120,.30), transparent 70%),
+    radial-gradient(520px 460px at 30% 90%, color-mix(in srgb,var(--blue) 22%,transparent), transparent 70%);
+}
+body.dark::before{opacity:.55}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.glass{
+  background:var(--glass); border:1px solid var(--glass-brd);
+  backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ambient i{position:absolute;border-radius:50%;opacity:.5;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.9) 0,var(--c) 38%,transparent 70%);
+  animation:float 16s ease-in-out infinite}
+.ambient i:nth-child(1){--c:var(--amber);width:380px;height:380px;left:-120px;top:10%}
+.ambient i:nth-child(2){--c:var(--red);width:300px;height:300px;right:-80px;top:46%;animation-delay:-5s}
+.ambient i:nth-child(3){--c:var(--green);width:340px;height:340px;left:34%;bottom:-160px;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px)}}
+body.dark .ambient i{opacity:.26}
+
+/* Navbar */
+header{position:sticky;top:14px;z-index:50;padding:0 20px;max-width:1240px;margin:14px auto 0}
+.nav{display:flex;align-items:center;gap:16px;padding:10px 14px;border-radius:var(--r-pill)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.avatar{
+  width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-weight:800;color:#fff;letter-spacing:.5px;
+  background:radial-gradient(circle at 30% 25%,var(--a0),var(--blue) 55%,var(--a3));
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.5),0 4px 10px color-mix(in srgb,var(--blue) 40%,transparent);
+}
+.brand b{display:block;font-size:15px;line-height:1.2;white-space:nowrap}
+.brand small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{font-size:10.5px;font-weight:700;color:#176148;background:#cfeedf;padding:2px 8px;border-radius:var(--r-pill);margin-left:8px;vertical-align:2px}
+.status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2f9c78;margin-right:5px;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,156,120,.6)}100%{box-shadow:0 0 0 8px rgba(47,156,120,0)}}
+.links{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:600}
+.links a{padding:6px 2px;border-bottom:2px solid transparent}
+.links a.active,.links a:hover{border-color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.6);border:1px solid var(--glass-brd);font-size:16px}
+body.dark .icon-btn{background:rgba(255,255,255,.08)}
+.hire{padding:9px 16px;border-radius:var(--r-pill);font-weight:800;font-size:13px;color:#fff;white-space:nowrap;
+  background:linear-gradient(180deg,#3fb58b,#23805f);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -4px rgba(35,128,95,.6)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:22px;margin-top:22px;align-items:start}
+.hero-card{border-radius:var(--r-lg);padding:28px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:var(--r-pill);background:rgba(255,255,255,.7);border:1px solid var(--glass-brd)}
+body.dark .pill{background:rgba(255,255,255,.08)}
+.pill.dark{background:#1d1b24;color:#fff;border-color:#1d1b24}
+.profile{display:flex;gap:24px;align-items:center}
+.photo-wrap{position:relative;width:190px;height:190px;flex:none}
+.photo-wrap::before{content:"";position:absolute;inset:-7px;border-radius:50%;animation:spin 8s linear infinite;
+  background:conic-gradient(var(--blue),var(--red),var(--amber),var(--green),var(--blue))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{
+  position:relative;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;
+  font-size:58px;font-weight:800;color:#fff;
+  background:radial-gradient(circle at 30% 25%,var(--a0),var(--blue) 55%,var(--a3));
+  border:5px solid var(--bg);box-shadow:var(--shadow), inset 0 3px 6px rgba(255,255,255,.4);
+}
+.logo-word{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1}
+.logo-word span:nth-child(1){color:var(--blue)}.logo-word span:nth-child(2){color:var(--red)}
+.logo-word span:nth-child(3){color:var(--amber)}.logo-word span:nth-child(4){color:var(--green)}
+.logo-word small{font-size:15px;color:var(--muted);letter-spacing:0;margin-left:8px;font-weight:700}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.8px;margin:14px 0 12px}
+.role{font-size:17px;font-weight:700;color:var(--muted);min-height:1.6em}
+.role b{color:var(--blue)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--blue);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);font-size:15px;font-weight:500;max-width:56ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 20px}
+.stat{padding:12px 10px;border-radius:20px;display:flex;align-items:center;gap:8px}
+.dotc{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;box-shadow:inset 0 2px 3px rgba(255,255,255,.5)}
+.stat b{display:block;font-size:13px;line-height:1.2}.stat small{color:var(--muted);font-size:11.5px;line-height:1.2;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{padding:12px 18px;border-radius:var(--r-pill);font-weight:800;font-size:14px;display:inline-flex;gap:8px;align-items:center}
+.btn.primary{color:#fff;background:linear-gradient(180deg,var(--a1),var(--a2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 20px -8px color-mix(in srgb,var(--blue) 80%,transparent)}
+.btn.gold{background:linear-gradient(180deg,#f6cf63,#d9a22a);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 20px -8px rgba(217,162,42,.8);color:#33270a}
+.btn.soft{background:rgba(255,255,255,.7);border:1px solid var(--glass-brd)}
+body.dark .btn.soft{background:rgba(255,255,255,.08)}
+.info-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.info{border-radius:26px;padding:18px}
+.info small{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--muted);text-transform:uppercase}
+.info h3{font-size:16px;margin:4px 0 6px}.info p{font-size:13.5px;color:var(--muted)}
+
+/* Pairing control centre */
+.cc-title{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.pair-card{border-radius:var(--r-lg);padding:24px}
+.pair-card h2{font-size:21px;font-weight:800;letter-spacing:-.4px}
+.pair-card .sub{color:var(--muted);font-size:13.5px;margin-top:4px;font-weight:500}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:20px 0 10px}
+.orb{
+  width:62px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin-bottom:12px;
+  box-shadow:inset 0 -6px 10px rgba(0,0,0,.08),inset 0 4px 6px rgba(255,255,255,.95),0 10px 18px -8px rgba(60,40,80,.45);
+  font-size:24px;
+}
+.orb.blue{background:radial-gradient(circle at 32% 24%,var(--a0),var(--blue) 60%,var(--a3));color:#fff}
+.orb.green{background:radial-gradient(circle at 32% 24%,#7ddcb8,#2f9c78 60%,#1b6a50);color:#fff}
+.orb.amber{background:radial-gradient(circle at 32% 24%,#ffe58f,#e9b53a 60%,#b37f12);color:#3a2a05}
+.orb.rainbow{background:conic-gradient(from 200deg,#ff6b6b,#ffd166,#5fe3a1,var(--blue),#c26bff,#ff6b6b);color:#fff}
+input{font:inherit;color:var(--ink);padding:15px 18px;border-radius:18px;border:1px solid var(--glass-brd);background:rgba(255,255,255,.65);width:100%;font-size:18px;font-weight:700;letter-spacing:1.5px;outline:none;transition:.2s}
+body.dark input{background:rgba(255,255,255,.08)}
+input::placeholder{color:var(--muted);font-weight:500}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 22%,transparent)}
+button.go{width:100%;margin-top:18px;padding:16px;border-radius:var(--r-pill);font-weight:800;font-size:16px;color:#fff;
+  background:linear-gradient(180deg,var(--a1),var(--a2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 20px -8px color-mix(in srgb,var(--blue) 80%,transparent);transition:transform .15s}
+button.go:active{transform:scale(.98)}
+button.go:disabled{opacity:.6;cursor:wait}
+.codebox{margin-top:18px;border-radius:26px;padding:24px 14px;text-align:center}
+.codebox .orb{margin:0 auto 12px}
+.codebox .empty{color:var(--muted);font-size:14.5px;font-weight:600}
+.codebox.active{cursor:pointer}
+.codebox .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:clamp(28px,7vw,42px);letter-spacing:5px;color:var(--blue)}
+.codebox .hint{font-size:13px;font-weight:700;color:var(--green);margin-top:8px}
+.timer{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:6px}
+.msg{display:none;margin-top:15px;border-radius:18px;padding:13px 15px;font-size:14px;line-height:1.55;font-weight:600}
+.msg.err{display:block;background:rgba(214,64,63,.12);border:1px solid rgba(214,64,63,.4);color:var(--red)}
+.msg.ok{display:block;background:rgba(47,156,120,.14);border:1px solid rgba(47,156,120,.45);color:#176148}
+body.dark .msg.ok{color:#7ddcb8}
+
+/* Marquee */
+.marquee{margin-top:54px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:12px;width:max-content;animation:scroll 40s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:var(--r-pill);font-weight:700;font-size:13.5px;white-space:nowrap}
+.track span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--blue));box-shadow:inset 0 1px 1px rgba(255,255,255,.7)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+footer{text-align:center;color:var(--muted);font-size:13px;padding:50px 16px 40px;font-weight:600}
+footer b{color:var(--blue)}
+
+/* Mobile dock */
+.dock{display:none}
+
+@media (max-width:1020px){
+  .hero{grid-template-columns:1fr}
+  .links{display:none}.nav-actions{margin-left:auto}
+}
+@media (max-width:640px){
+  .dock{display:flex;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;gap:2px;padding:6px;border-radius:var(--r-pill);width:calc(100% - 28px);max-width:420px;justify-content:space-between}
+  .dock a{flex:1;text-align:center;padding:9px 4px;border-radius:var(--r-pill);font-size:12px;font-weight:700;color:var(--muted)}
+  .dock a.active{background:linear-gradient(180deg,var(--a1),var(--a2));color:#fff}
+  footer{padding-bottom:110px}
+  .nav{gap:8px}
+  .hire{padding:9px 13px}
+  .photo-wrap{width:160px;height:160px}
+  header{padding:0 12px}.wrap{padding:0 14px}
+  .brand small,.status{display:none}
+  .hero-card{padding:20px}
+  .profile{flex-direction:column;align-items:flex-start}
+  .stats{grid-template-columns:1fr 1fr}
+  .info-row{grid-template-columns:1fr}
+}
+
+/* Premium polish */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+ background-image:radial-gradient(rgba(79,86,217,.35) 1.2px,transparent 1.3px);background-size:26px 26px;
+ mask-image:radial-gradient(70% 55% at 50% 32%,#000,transparent)}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+header{animation:rise .7s cubic-bezier(.2,.9,.25,1) both}
+.hero-card{animation:rise .8s .08s cubic-bezier(.2,.9,.25,1) both}
+#pair{animation:rise .8s .18s cubic-bezier(.2,.9,.25,1) both}
+.info{animation:rise .8s .28s cubic-bezier(.2,.9,.25,1) both}
+.glass{transition:transform .35s cubic-bezier(.2,.9,.25,1),box-shadow .35s}
+.hero-card:hover,.pair-card:hover{transform:translateY(-3px);box-shadow:0 30px 60px -24px rgba(60,40,80,.5),inset 0 1px 0 rgba(255,255,255,.8)}
+.stat:hover,.info:hover,.pill:hover{transform:translateY(-3px)}
+.pill{transition:transform .25s,box-shadow .25s}.pill:hover{box-shadow:0 8px 18px -8px rgba(60,40,80,.45)}
+h1{background:linear-gradient(92deg,var(--ink) 20%,var(--blue) 55%,#c26bff 80%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-word span{display:inline-block;animation:bob 2.6s ease-in-out infinite}
+.logo-word span:nth-child(2){animation-delay:.15s}.logo-word span:nth-child(3){animation-delay:.3s}.logo-word span:nth-child(4){animation-delay:.45s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.photo{animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.avatar{transition:transform .3s}.brand:hover .avatar{transform:rotate(-8deg) scale(1.08)}
+.btn,.hire,.icon-btn{transition:transform .2s,box-shadow .25s,filter .2s}
+.btn:hover,.hire:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.icon-btn:hover{transform:rotate(18deg) scale(1.08)}
+button.go{position:relative;overflow:hidden;background:linear-gradient(92deg,var(--blue),#8a4dff 45%,var(--red) 90%);
+ box-shadow:0 14px 30px -10px rgba(110,70,220,.75),inset 0 1px 0 rgba(255,255,255,.55);
+ transition:transform .2s,box-shadow .3s,filter .2s}
+button.go::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;transform:skewX(-22deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-80%}100%{left:130%}}
+button.go:hover:not(:disabled){transform:translateY(-2px) scale(1.01);filter:brightness(1.07);box-shadow:0 20px 38px -12px rgba(110,70,220,.9)}
+button.go:disabled::after{animation:none}
+input{transition:border-color .25s,box-shadow .25s,transform .25s}
+input:focus{transform:scale(1.012)}
+.codebox{position:relative;overflow:hidden}
+.codebox.active{border:2px solid transparent;
+ background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72)) padding-box,
+ linear-gradient(120deg,var(--blue),#c26bff,var(--red),var(--amber),var(--green),var(--blue)) border-box;
+ background-size:100% 100%,300% 300%;animation:borderflow 5s linear infinite,pop .55s cubic-bezier(.2,1.4,.3,1) both;
+ box-shadow:0 24px 46px -20px rgba(110,70,220,.65)}
+body.dark .codebox.active{background:linear-gradient(rgba(32,30,44,.92),rgba(32,30,44,.92)) padding-box,
+ linear-gradient(120deg,var(--blue),#c26bff,var(--red),var(--amber),var(--green),var(--blue)) border-box;background-size:100% 100%,300% 300%}
+@keyframes borderflow{to{background-position:0 0,300% 0}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.codebox .code{background:linear-gradient(92deg,var(--blue),#8a4dff,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;
+ text-shadow:none;animation:codeglow 2.2s ease-in-out infinite}
+@keyframes codeglow{0%,100%{filter:drop-shadow(0 2px 6px rgba(110,70,220,.25))}50%{filter:drop-shadow(0 4px 14px rgba(194,107,255,.55))}}
+.codebox.active:hover{transform:translateY(-2px) scale(1.01)}
+.codebox.active:active{transform:scale(.985)}
+.timerbar{height:7px;border-radius:99px;background:rgba(98,95,107,.18);overflow:hidden;margin-top:14px}
+.timerbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--amber),var(--red));transition:width 1s linear}
+.orb{animation:floaty 3.4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.msg{animation:pop .4s both}
+.sparkle{position:fixed;z-index:80;pointer-events:none;font-size:18px;animation:spark 1.15s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) rotate(160deg) scale(.4);opacity:0}}
+@media(max-width:640px){.pair-card{padding:20px}.codebox{padding:22px 8px}.codebox .code{letter-spacing:3px}h1{font-size:28px}}
+
+/* Commands section */
+.commands{margin-top:44px;animation:rise .8s .35s cubic-bezier(.2,.9,.25,1) both}
+.commands h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.6px;text-align:center;
+ background:linear-gradient(92deg,var(--blue),#8a4dff,var(--red),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.commands .csub{text-align:center;color:var(--muted);font-weight:600;font-size:14.5px;margin:6px 0 24px}
+.cmd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.cmd{border-radius:24px;padding:18px;transition:transform .3s cubic-bezier(.2,.9,.25,1),box-shadow .3s;position:relative;overflow:hidden}
+.cmd::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--c),transparent)}
+.cmd:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 26px 44px -22px rgba(60,40,80,.55)}
+.cmd .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:21px;margin-bottom:12px;
+ background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.95),var(--c) 65%);box-shadow:inset 0 -4px 7px rgba(0,0,0,.1),0 8px 16px -8px rgba(60,40,80,.5)}
+.cmd code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:17px;color:var(--c)}
+.cmd p{color:var(--muted);font-size:13.5px;font-weight:600;margin-top:4px;line-height:1.5}
+@media(max-width:640px){.cmd-grid{grid-template-columns:1fr 1fr}.cmd{padding:14px}.cmd code{font-size:15px}.cmd p{font-size:12.5px}}
+
+.cmd.featured{grid-column:span 2;background:linear-gradient(120deg,rgba(79,86,217,.16),rgba(194,107,255,.16),rgba(214,64,63,.14));border:2px solid transparent;
+ background-clip:padding-box;box-shadow:0 20px 40px -22px rgba(110,70,220,.7)}
+.cmd.featured code{font-size:22px}
+.cmd .badge{position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:800;letter-spacing:.6px;color:#fff;
+ background:linear-gradient(92deg,var(--blue),#c26bff,var(--red));padding:4px 10px;border-radius:999px}
+@media(max-width:640px){.cmd.featured{grid-column:span 2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
 <header>
-  <div class="logo"><div class="mark">A</div><div>AYUB-MD<small>BY AYUB TECH</small></div></div>
-  <div class="pill">WhatsApp <b>Pairing Tool</b></div>
+  <nav class="nav glass" aria-label="Main">
+    <a href="#top" class="brand">
+      <span class="avatar">AU</span>
+      <span><b>AYUB-MD <span class="status" id="navStatus">Pairing</span></b><small>BY AYUB TECH</small></span>
+    </a>
+    <div class="links">
+      <a href="#top" class="active">Overview</a>
+      <a href="#pair">Pairing</a>
+      <a href="#pair">Code</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="darkBtn" type="button" aria-label="Night mode" title="Night mode">🌙</button>
+      <a class="hire" href="#pair">Pair Now</a>
+    </div>
+  </nav>
 </header>
-<main>
-  <section>
-    <h1>WhatsApp bot pair karo,<br><span class="grad">bina QR code ke.</span></h1>
-    <p class="lead">Server chuno, apna WhatsApp number dalo aur pairing code lo — code WhatsApp mein dalte hi AYUB-MD tumhare number par online ho jayega.</p>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div><h3>Server chuno</h3><p>Jo server online ho usay select karo, phir apna number country code ke saath dalo, maslan 923001234567.</p></div></div>
-      <div class="step"><div class="n">2</div><div><h3>Pairing code lo</h3><p>Button dabao, 8 harf ka code aayega. Code par click karne se copy ho jayega.</p></div></div>
-      <div class="step"><div class="n">3</div><div><h3>WhatsApp mein dalo</h3><p>WhatsApp › Settings › Linked devices › Link a device › <b>Link with phone number instead</b> › code dal do. Pair hote hi ye page khud bata dega.</p></div></div>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <div class="hero-card glass">
+        <div class="pills">
+          <span class="pill dark">🚀 Official Pairing</span>
+          <span class="pill">✨ AYUB TECH</span>
+          <span class="pill">🌐 ayub-md.vercel.app</span>
+        </div>
+        <div class="profile">
+          <div class="photo-wrap"><div class="photo" role="img" aria-label="AYUB-MD">AK</div></div>
+          <div>
+            <div class="logo-word"><span>A</span><span>Y</span><span>U</span><span>B</span><small>MD</small></div>
+            <h1>Pair WhatsApp bina QR ke</h1>
+            <p class="role">I build <b id="typed">fast web apps</b><span class="caret" aria-hidden="true"></span></p>
+          </div>
+        </div>
+        <p class="lead" style="margin-top:14px">AYUB-MD WhatsApp bot — number dalo aur pairing code lo.</p>
+
+        <div class="stats">
+          <div class="stat glass"><span class="dotc" style="background:radial-gradient(circle at 30% 25%,#ff9a97,#d6403f 60%,#992322)">1</span><span><b>Number</b><small>Country code ke saath</small></span></div>
+          <div class="stat glass"><span class="dotc" style="background:radial-gradient(circle at 30% 25%,#ffe58f,#e9b53a 60%,#b37f12);color:#3a2a05">2</span><span><b>Code</b><small>Ek click mein copy</small></span></div>
+          <div class="stat glass"><span class="dotc" style="background:radial-gradient(circle at 30% 25%,#7ddcb8,#2f9c78 60%,#1b6a50)">3</span><span><b>Pair</b><small>Bot online ho jayega</small></span></div>
+        </div>
+
+        <div class="btns">
+          <a class="btn primary" href="#pair">🔐 Pairing Code Banao</a>
+          <button class="btn soft" id="shareBtn" type="button">🔗 Share this site</button>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info glass"><small>Status</small><h3 id="infoStatus">Check ho raha hai…</h3><p>AYUB-MD pairing abhi available hai.</p></div>
+        <div class="info glass"><small>Code</small><h3>Ek number, ek code</h3><p>Ek waqt mein ek hi code banta hai.</p></div>
+      </div>
     </div>
+
+    <aside id="pair" aria-label="Pairing">
+      <div class="cc-title"><span>AYUB-MD Pairing Center</span><span>Tap &amp; pair</span></div>
+      <section class="pair-card glass">
+        <h2>🔐 Pairing Code Banao</h2>
+        <p class="sub">Ek number ke liye ek waqt mein ek hi code banta hai.</p>
+        <label for="num">📱 WhatsApp Number</label>
+        <input id="num" inputmode="numeric" autocomplete="tel" placeholder="923001234567">
+        <button class="go" id="go" type="button">Pairing Code Banao</button>
+
+        <div class="codebox glass" id="box">
+          <span class="orb rainbow">🎁</span>
+          <div class="empty">Tumhara pairing code yahan aayega</div>
+        </div>
+        <div class="msg" id="msg"></div>
+      </section>
+    </aside>
+  </div>
+
+
+  <section class="commands" id="commands" aria-label="Main commands">
+    <h2>⚡ Main Commands</h2>
+    <p class="csub">317 commands mein se sab se mashhoor — WhatsApp par likho aur kaam ho gaya</p>
+    <div class="cmd-grid"><div class="cmd glass featured" style="--c:#8a4dff"><span class="badge">⭐ SAB SE MASHHOOR</span><span class="ic">👁️</span><code>.vv</code><p>View once photo, video aur voice kholo — reply karke .vv likho, band message khul jayega</p></div><div class="cmd glass" style="--c:var(--blue)"><span class="ic">📋</span><code>.menu</code><p>Saare commands ki list, categories ke saath</p></div><div class="cmd glass" style="--c:#8a4dff"><span class="ic">🤖</span><code>.ai</code><p>AI se sawal poochho, Roman Urdu, English aur Pashto mein jawab</p></div><div class="cmd glass" style="--c:var(--red)"><span class="ic">🎵</span><code>.aisong</code><p>AI se apna gana banao, sirf prompt likho</p></div><div class="cmd glass" style="--c:var(--green)"><span class="ic">🎧</span><code>.play</code><p>Gaana naam likho, audio download ho jayega</p></div><div class="cmd glass" style="--c:#26242b"><span class="ic">🎬</span><code>.tt</code><p>TikTok video bina watermark download karo</p></div><div class="cmd glass" style="--c:var(--amber)"><span class="ic">📚</span><code>.book</code><p>45 Islamic books, PDF download ke saath</p></div><div class="cmd glass" style="--c:var(--blue)"><span class="ic">🔗</span><code>.tolink</code><p>Photo, video ya file ko lifetime link mein badlo</p></div><div class="cmd glass" style="--c:var(--red)"><span class="ic">📄</span><code>.pdf</code><p>Photo ya text ko PDF document banao</p></div><div class="cmd glass" style="--c:#8a4dff"><span class="ic">🎨</span><code>.logo</code><p>Apne naam ka premium logo banao</p></div><div class="cmd glass" style="--c:var(--green)"><span class="ic">📰</span><code>.news</code><p>Pakistan ki taza khabrein, Dawn, Geo, ARY se</p></div><div class="cmd glass" style="--c:var(--amber)"><span class="ic">🖼️</span><code>.sticker</code><p>Photo ya video ko WhatsApp sticker banao</p></div><div class="cmd glass" style="--c:var(--blue)"><span class="ic">👑</span><code>.ownermenu</code><p>Owner dashboard, bot ki saari settings ek jagah</p></div></div>
   </section>
-  <section class="panel" aria-label="Pairing">
-    <h2>Pairing Code Banao</h2>
-    <p class="sub">Ek number ke liye ek waqt mein ek hi code banta hai.</p>
-    <label>Server</label>
-    <div class="servers" role="radiogroup" aria-label="Servers">
-      <button class="server sel" type="button"><div class="nm">Server 1</div><div class="st"><span class="dot" id="dot1"></span><span id="st1">Check ho raha hai…</span></div></button>
-      <button class="server" type="button" id="srv2"><div class="nm">Server 2</div><div class="st"><span class="dot"></span>Jald aa raha hai</div></button>
-    </div>
-    <label for="num">WhatsApp Number</label>
-    <input id="num" inputmode="numeric" autocomplete="tel" placeholder="923001234567">
-    <button class="go" id="go" type="button">Pairing Code Banao</button>
-    <div class="codebox" id="box"><div class="empty">Tumhara pairing code yahan aayega</div></div>
-    <div class="msg" id="msg"></div>
-  </section>
+  <div class="marquee" aria-label="AYUB TECH">
+    <div class="track" id="track"></div>
+  </div>
 </main>
+
+<nav class="dock glass" aria-label="Quick navigation">
+  <a href="#top" class="active">Home</a><a href="#pair">Pairing</a><a href="#pair">Code</a>
+</nav>
+
 <footer>powered by <b>AYUB KHAN</b> · AYUB TECH</footer>
+
 <script>
 const $=id=>document.getElementById(id);
 let poll=null,tick=null;
 function show(text,kind){const m=$('msg');m.textContent=text;m.className='msg '+kind}
 function clearMsg(){$('msg').className='msg';$('msg').textContent=''}
+
+const words=['fast web apps','WhatsApp bots','pairing tools','AYUB TECH products'];
+let wi=0,ci=words[0].length,del=false;
+setInterval(()=>{
+  const w=words[wi];
+  ci+=del?-1:1;
+  $('typed').textContent=w.slice(0,ci);
+  if(!del&&ci===w.length){del=true;ci=w.length+14}
+  if(del&&ci<=0){del=false;wi=(wi+1)%words.length;ci=0}
+},85);
+
+const tags=['AYUB-MD','WhatsApp Bot','Pairing Code','AYUB TECH','Node.js','JavaScript','Web Development','Mobile Repair'];
+const cols=['var(--blue)','var(--red)','var(--amber)','var(--green)'];
+$('track').innerHTML=[...tags,...tags].map((t,i)=>'<span class="glass" style="--c:'+cols[i%4]+'">'+t+'</span>').join('');
+
+$('darkBtn').onclick=()=>{
+  document.body.classList.toggle('dark');
+  $('darkBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';
+};
+$('shareBtn').onclick=async()=>{
+  try{await navigator.share({title:'AYUB-MD Pairing',url:location.href})}
+  catch{try{await navigator.clipboard.writeText(location.href);show('✅ Link copy ho gaya!','ok')}catch{}}
+};
+
 fetch('/api/pair?action=health').then(r=>r.json()).then(d=>{
-  $('dot1').className='dot'+(d.ok?' on':'');
-  $('st1').textContent=d.ok?'Online':'Offline — thori dair baad try karo';
-}).catch(()=>{$('st1').textContent='Offline — thori dair baad try karo'});
-$('srv2').onclick=()=>show('Server 2 abhi tayyar nahi hai, Server 1 istemal karo.','err');
+  $('infoStatus').textContent=d.ok?'Online':'Offline';
+  $('navStatus').textContent=d.ok?'Online':'Pairing';
+}).catch(()=>{
+  $('infoStatus').textContent='Offline';
+});
+
 function showCode(code,expires){
-  const box=$('box');box.className='codebox active';
-  box.innerHTML='<div class="code"></div><div class="hint">📋 Copy karne ke liye code par click karo</div><div class="timer"></div>';
+  const box=$('box');box.className='codebox glass active';
+  box.innerHTML='<span class="orb rainbow">🔐</span><div class="code"></div><div class="hint">📋 Copy karne ke liye code par click karo</div><div class="timer"></div>';
   box.querySelector('.code').textContent=code;
-  box.onclick=async()=>{try{await navigator.clipboard.writeText(code);box.classList.add('copied');box.querySelector('.hint').textContent='✅ Copy ho gaya!';setTimeout(()=>box.classList.remove('copied'),1800)}catch{}};
-  let left=expires||150;const t=box.querySelector('.timer');
+  box.onclick=async()=>{try{await navigator.clipboard.writeText(code);box.querySelector('.hint').textContent='✅ Copy ho gaya!'}catch{}};
+  let left=expires||150;const total=left;const t=box.querySelector('.timer');const bar=box.querySelector('.timerbar i');
   clearInterval(tick);
-  const upd=()=>{t.textContent=left>0?('Code '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' mein expire ho jayega'):'';if(left<=0)clearInterval(tick);left--};
+  const upd=()=>{t.textContent=left>0?('⏳ Code '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' mein expire ho jayega'):'';if(bar)bar.style.width=Math.max(0,left/total*100)+'%';if(left<=0)clearInterval(tick);left--};
   upd();tick=setInterval(upd,1000);
+}
+
+function sparkles(){
+  const em=['✨','🎉','⭐','💙','💚','🧡'];
+  for(let i=0;i<26;i++){const el=document.createElement('span');el.className='sparkle';el.textContent=em[i%em.length];
+    el.style.left=(innerWidth/2)+'px';el.style.top=(innerHeight*0.55)+'px';
+    el.style.setProperty('--x',(Math.random()*440-220)+'px');el.style.setProperty('--y',(-(Math.random()*320+60))+'px');
+    document.body.appendChild(el);setTimeout(()=>el.remove(),1200);}
 }
 function watch(num){
   clearInterval(poll);
   poll=setInterval(async()=>{
     try{const r=await fetch('/api/pair?action=status&number='+num);const d=await r.json();
       if(d.ok&&d.status==='paired'){clearInterval(poll);clearInterval(tick);
-        $('box').className='codebox';$('box').innerHTML='<div class="empty">🎉 Pair ho gaya!</div>';
-        show('🎉 Pair ho gaya! Bot online hai, WhatsApp par .menu likho.','ok');}
+        $('box').className='codebox glass';
+        $('box').innerHTML='<span class="orb green">🎉</span><div class="empty">Pair ho gaya!</div>';
+        show('🎉 Pair ho gaya! Bot online hai, WhatsApp par .menu likho.','ok');sparkles();}
     }catch{}
   },4000);
   setTimeout(()=>clearInterval(poll),240000);
@@ -121,14 +438,14 @@ $('go').onclick=async()=>{
   const num=$('num').value.replace(/\D/g,'');
   clearMsg();
   if(num.length<10||num.length>15)return show('Sahi WhatsApp number dalo country code ke saath, maslan 923001234567','err');
-  const btn=$('go');btn.disabled=true;btn.textContent='Code ban raha hai…';
+  const btn=$('go');btn.disabled=true;btn.textContent='⏳ Code ban raha hai…';
   try{
     const r=await fetch('/api/pair?action=pair',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({number:num})});
     const d=await r.json();
-    if(d.ok&&d.status==='code'){showCode(d.code,d.expiresIn);show('Code ban gaya hai. WhatsApp mein Linked devices se ye code dal do.','ok');watch(num)}
+    if(d.ok&&d.status==='code'){showCode(d.code,d.expiresIn);show('✅ Code ban gaya hai, WhatsApp mein dal do.','ok');watch(num)}
     else if(d.ok&&d.status==='paired'){show('✅ Ye number pehle se paired hai. WhatsApp par .menu likho.','ok')}
     else show(d.error||'Code nahi ban saka. Dobara try karo.','err');
-  }catch{show('Server se rabta nahi ho saka. Thori dair baad dobara try karo.','err')}
+  }catch{show('Rabta nahi ho saka. Thori dair baad dobara try karo.','err')}
   btn.disabled=false;btn.textContent='Pairing Code Banao';
 };
 $('num').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
