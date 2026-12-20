@@ -273,6 +273,14 @@ body.dark .codebox.active{background:linear-gradient(rgba(32,30,44,.92),rgba(32,
  background:linear-gradient(92deg,var(--blue),#c26bff,var(--red));padding:4px 10px;border-radius:999px}
 @media(max-width:640px){.cmd.featured{grid-column:span 2}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.refbox{margin-top:16px;border-radius:26px;padding:20px 16px;text-align:center;animation:rise .6s cubic-bezier(.2,.9,.25,1) both}
+.refbox h3{font-size:17px;font-weight:800;letter-spacing:-.3px}
+.refbox p{color:var(--muted);font-size:13px;font-weight:600;margin:6px 0 12px}
+.refbox .reflink{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:700;word-break:break-all;background:linear-gradient(92deg,var(--blue),#8a4dff,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.refbox .refbtns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.refbox .refbtns button,.refbox .refbtns a{border:0;cursor:pointer;text-decoration:none;font-weight:800;font-size:14px;padding:11px 18px;border-radius:var(--r-pill);color:#fff;background:linear-gradient(92deg,var(--blue),#8a4dff,var(--red));box-shadow:0 10px 24px -10px rgba(138,77,255,.7);transition:transform .2s}
+.refbox .refbtns a{background:linear-gradient(92deg,#25d366,#128c7e)}
+.refbox .refbtns button:hover,.refbox .refbtns a:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -346,6 +354,15 @@ body.dark .codebox.active{background:linear-gradient(rgba(32,30,44,.92),rgba(32,
           <span class="orb rainbow">🎁</span>
           <div class="empty">Tumhara pairing code yahan aayega</div>
         </div>
+        <div class="refbox glass" id="refBox" hidden>
+          <h3>🎁 Apna referral link copy karo</h3>
+          <p>Ye link doston ko bhejo — is se jo pair karega, tumhara referral count barhega aur premium milega.</p>
+          <div class="reflink" id="refLink"></div>
+          <div class="refbtns">
+            <button type="button" id="refCopy">📋 Link Copy Karo</button>
+            <a id="refWa" target="_blank" rel="noopener">💬 WhatsApp par Share</a>
+          </div>
+        </div>
         <div class="msg" id="msg"></div>
       </section>
     </aside>
@@ -354,8 +371,8 @@ body.dark .codebox.active{background:linear-gradient(rgba(32,30,44,.92),rgba(32,
 
   <section class="commands" id="commands" aria-label="Main commands">
     <h2>⚡ Main Commands</h2>
-    <p class="csub">317 commands mein se sab se mashhoor — WhatsApp par likho aur kaam ho gaya</p>
-    <div class="cmd-grid"><div class="cmd glass featured" style="--c:#8a4dff"><span class="badge">⭐ SAB SE MASHHOOR</span><span class="ic">👁️</span><code>.vv</code><p>View once photo, video aur voice kholo — reply karke .vv likho, band message khul jayega</p></div><div class="cmd glass" style="--c:var(--blue)"><span class="ic">📋</span><code>.menu</code><p>Saare commands ki list, categories ke saath</p></div><div class="cmd glass" style="--c:#8a4dff"><span class="ic">🤖</span><code>.ai</code><p>AI se sawal poochho, Roman Urdu, English aur Pashto mein jawab</p></div><div class="cmd glass" style="--c:var(--red)"><span class="ic">🎵</span><code>.aisong</code><p>AI se apna gana banao, sirf prompt likho</p></div><div class="cmd glass" style="--c:var(--green)"><span class="ic">🎧</span><code>.play</code><p>Gaana naam likho, audio download ho jayega</p></div><div class="cmd glass" style="--c:#26242b"><span class="ic">🎬</span><code>.tt</code><p>TikTok video bina watermark download karo</p></div><div class="cmd glass" style="--c:var(--amber)"><span class="ic">📚</span><code>.book</code><p>45 Islamic books, PDF download ke saath</p></div><div class="cmd glass" style="--c:var(--blue)"><span class="ic">🔗</span><code>.tolink</code><p>Photo, video ya file ko lifetime link mein badlo</p></div><div class="cmd glass" style="--c:var(--red)"><span class="ic">📄</span><code>.pdf</code><p>Photo ya text ko PDF document banao</p></div><div class="cmd glass" style="--c:#8a4dff"><span class="ic">🎨</span><code>.logo</code><p>Apne naam ka premium logo banao</p></div><div class="cmd glass" style="--c:var(--green)"><span class="ic">📰</span><code>.news</code><p>Pakistan ki taza khabrein, Dawn, Geo, ARY se</p></div><div class="cmd glass" style="--c:var(--amber)"><span class="ic">🖼️</span><code>.sticker</code><p>Photo ya video ko WhatsApp sticker banao</p></div><div class="cmd glass" style="--c:var(--blue)"><span class="ic">👑</span><code>.ownermenu</code><p>Owner dashboard, bot ki saari settings ek jagah</p></div></div>
+    <p class="csub">325 commands mein se sab se mashhoor — WhatsApp par likho aur kaam ho gaya</p>
+    <div class="cmd-grid"><div class="cmd glass featured" style="--c:#8a4dff"><span class="badge">⭐ SAB SE MASHHOOR</span><span class="ic">👁️</span><code>.vv</code><p>View once photo, video aur voice kholo — reply karke .vv likho, band message khul jayega</p></div><div class="cmd glass" style="--c:var(--blue)"><span class="ic">📋</span><code>.menu</code><p>Saare commands ki list, categories ke saath</p></div><div class="cmd glass" style="--c:#8a4dff"><span class="ic">🤖</span><code>.ai</code><p>AI se sawal poochho, Roman Urdu, English aur Pashto mein jawab</p></div><div class="cmd glass" style="--c:var(--red)"><span class="ic">🎵</span><code>.aisong</code><p>AI se apna gana banao, sirf prompt likho</p></div><div class="cmd glass" style="--c:var(--green)"><span class="ic">🎧</span><code>.play</code><p>Gaana naam likho, audio download ho jayega</p></div><div class="cmd glass" style="--c:#26242b"><span class="ic">🎬</span><code>.tt</code><p>TikTok video bina watermark download karo</p></div><div class="cmd glass" style="--c:var(--amber)"><span class="ic">📚</span><code>.book</code><p>45 Islamic books, PDF download ke saath</p></div><div class="cmd glass" style="--c:var(--blue)"><span class="ic">🔗</span><code>.tolink</code><p>Photo, video ya file ko lifetime link mein badlo</p></div><div class="cmd glass" style="--c:var(--red)"><span class="ic">📄</span><code>.pdf</code><p>Photo ya text ko PDF document banao</p></div><div class="cmd glass" style="--c:#8a4dff"><span class="ic">🎨</span><code>.logo</code><p>Apne naam ka premium logo banao</p></div><div class="cmd glass" style="--c:var(--green)"><span class="ic">📰</span><code>.news</code><p>Pakistan ki taza khabrein, Dawn, Geo, ARY se</p></div><div class="cmd glass" style="--c:var(--amber)"><span class="ic">🖼️</span><code>.sticker</code><p>Photo ya video ko WhatsApp sticker banao</p></div><div class="cmd glass" style="--c:var(--blue)"><span class="ic">👑</span><code>.ownermenu</code><p>Owner dashboard, bot ki saari settings ek jagah</p></div><div class="cmd glass" style="--c:var(--green)"><span class="ic">🎁</span><code>.referral</code><p>Apna referral link lo, dost pair kare to count barhega aur premium milega</p></div></div>
   </section>
   <div class="marquee" aria-label="AYUB TECH">
     <div class="track" id="track"></div>
@@ -372,6 +389,20 @@ body.dark .codebox.active{background:linear-gradient(rgba(32,30,44,.92),rgba(32,
 const $=id=>document.getElementById(id);
 let poll=null,tick=null;
 function show(text,kind){const m=$('msg');m.textContent=text;m.className='msg '+kind}
+const refParam=(new URLSearchParams(location.search).get('ref')||'').replace(/\D/g,'').slice(0,15);
+let inviteRef='';
+try{
+  if(refParam.length>=10)localStorage.setItem('ayubRef',refParam);
+  inviteRef=refParam.length>=10?refParam:(localStorage.getItem('ayubRef')||'').replace(/\D/g,'').slice(0,15);
+}catch{inviteRef=refParam.length>=10?refParam:''}
+if(inviteRef.length>=10){const s=document.querySelector('.pair-card .sub');if(s)s.textContent='🎁 Tumhein dost ne bulaya hai — pair karte hi us ka referral count barh jayega.'}
+function showReferral(num){
+  const link='https://ayub-md.vercel.app/?ref='+num;
+  $('refLink').textContent=link;
+  $('refWa').href='https://wa.me/?text='+encodeURIComponent('AYUB-MD WhatsApp bot pair karo mere referral link se 🎁 '+link);
+  $('refCopy').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('refCopy').textContent='✅ Copy ho gaya!'}catch{show('Link upar likha hai, wahan se copy kar lo.','err')}};
+  $('refBox').hidden=false;
+}
 function clearMsg(){$('msg').className='msg';$('msg').textContent=''}
 
 const words=['fast web apps','WhatsApp bots','pairing tools','AYUB TECH products'];
@@ -429,7 +460,7 @@ function watch(num){
       if(d.ok&&d.status==='paired'){clearInterval(poll);clearInterval(tick);
         $('box').className='codebox glass';
         $('box').innerHTML='<span class="orb green">🎉</span><div class="empty">Pair ho gaya!</div>';
-        show('🎉 Pair ho gaya! Bot online hai, WhatsApp par .menu likho.','ok');sparkles();}
+        show('🎉 Pair ho gaya! Bot online hai, WhatsApp par .menu likho.','ok');sparkles();showReferral(num);}
     }catch{}
   },4000);
   setTimeout(()=>clearInterval(poll),240000);
@@ -440,10 +471,10 @@ $('go').onclick=async()=>{
   if(num.length<10||num.length>15)return show('Sahi WhatsApp number dalo country code ke saath, maslan 923001234567','err');
   const btn=$('go');btn.disabled=true;btn.textContent='⏳ Code ban raha hai…';
   try{
-    const r=await fetch('/api/pair?action=pair',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({number:num})});
+    const r=await fetch('/api/pair?action=pair',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({number:num,ref:inviteRef&&inviteRef!==num?inviteRef:''})});
     const d=await r.json();
     if(d.ok&&d.status==='code'){showCode(d.code,d.expiresIn);show('✅ Code ban gaya hai, WhatsApp mein dal do.','ok');watch(num)}
-    else if(d.ok&&d.status==='paired'){show('✅ Ye number pehle se paired hai. WhatsApp par .menu likho.','ok')}
+    else if(d.ok&&d.status==='paired'){show('✅ Ye number pehle se paired hai. WhatsApp par .menu likho.','ok');showReferral(num)}
     else show(d.error||'Code nahi ban saka. Dobara try karo.','err');
   }catch{show('Rabta nahi ho saka. Thori dair baad dobara try karo.','err')}
   btn.disabled=false;btn.textContent='Pairing Code Banao';
