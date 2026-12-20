@@ -34,10 +34,11 @@ module.exports = async (req, res) => {
       if (number.length < 10 || number.length > 15) {
         return res.status(400).json({ ok: false, error: 'Sahi WhatsApp number dalo country code ke saath, maslan 923001234567' });
       }
+      const ref = String((body && body.ref) || '').replace(/\D/g, '').slice(0, 15);
       const r = await callBot('/api/webpair', {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-client-ip': clientIp },
-        body: JSON.stringify({ number })
+        body: JSON.stringify({ number, ref: ref.length >= 10 && ref !== number ? ref : '' })
       });
       return res.status(r.status).json(r.data);
     }
